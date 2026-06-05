@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Laporan Sales Harian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f9f8f5;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a18;
+    --text2: #5a5a56;
+    --text3: #9a9a94;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+    --accent-text: #1d4ed8;
+    --success-bg: #f0fdf4;
+    --success-text: #166534;
+    --danger: #dc2626;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .page-title i { font-size: 22px; color: var(--accent); }
+
+  .section {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-title i { font-size: 15px; color: var(--accent); }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 8px 11px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--surface2);
+    color: var(--text);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: auto;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    background: #fff;
+  }
+
+  textarea { resize: vertical; }
+
+  .inline-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .inline-group input { flex: 1; }
+  .inline-group span { font-size: 13px; color: var(--text3); white-space: nowrap; }
+
+  .week-note {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .week-note input {
+    width: 52px;
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .item-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .item-row input { flex: 1; min-width: 0; }
+
+  .item-row .ket-input { flex: 1.5; }
+
+  .prod-select {
+    width: 82px;
+    flex: none;
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+
+  .btn-remove {
+    background: none;
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    flex: none;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .btn-remove:hover { color: var(--danger); background: #fff1f1; }
+
+  .btn-add {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-text);
+    background: var(--accent-bg);
+    border: 0.5px dashed #93c5fd;
+    border-radius: var(--radius);
+    padding: 6px 13px;
+    cursor: pointer;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s;
+  }
+
+  .btn-add:hover { background: #dbeafe; }
+
+  .total-badge {
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-radius: var(--radius);
+    padding: 5px 11px;
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 0.5px solid #bbf7d0;
+  }
+
+  .issue-block {
+    margin-bottom: 10px;
+    border-top: 0.5px solid var(--border);
+    padding-top: 10px;
+  }
+
+  .issue-block:first-child { border-top: none; padding-top: 0; }
+
+  .issue-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .issue-header input { flex: 1; }
+
+  .sub-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 4px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .btn-generate {
+    width: 100%;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.2);
+  }
+
+  .btn-generate:hover { background: #1d4ed8; }
+  .btn-generate:active { transform: scale(0.99); }
+
+  .output-wrap { display: none; margin-top: 1rem; }
+
+  .output-box {
+    background: var(--surface);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.75;
+    color: var(--text);
+    font-family: 'DM Sans', monospace;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .output-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .btn-copy, .btn-wa {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-copy {
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    color: var(--text2);
+  }
+
+  .btn-copy:hover { background: #eee; }
+
+  .btn-wa {
+    background: #22c55e;
+    border: none;
+    color: #fff;
+  }
+
+  .btn-wa:hover { background: #16a34a; }
+
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 8px 0; }
+
+  @media (max-width: 520px) {
+    .grid2 { grid-template-columns: 1fr; }
+    body { padding: 1rem 0.75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-title">
+    <i class="ti ti-file-description"></i>
+    Form Laporan Sales Harian
+  </div>
+
+  <!-- Identitas -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-user"></i>Identitas & Tanggal</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Nama</label>
+        <input type="text" id="nama" placeholder="Contoh: Virgiawan">
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        <input type="date" id="tanggal">
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-target"></i>Achievement</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Achievement vs Target Weekly (%)</label>
+        <div class="inline-group">
+          <input type="number" id="ach_weekly" placeholder="0" style="width:72px;flex:none">
+          <span>%</span>
+          <span>/</span>
+          <input type="number" id="target_weekly" placeholder="30" style="width:72px;flex:none">
+          <span>%</span>
+        </div>
+        <div class="week-note">
+          Week ke-<input type="number" id="week_num" placeholder="1" style="width:52px;display:inline-block">
+        </div>
+      </div>
+      <div class="field">
+        <label>Achievement vs Target Actual</label>
+        <div class="inline-group">
+          <input type="number" id="ach_actual" placeholder="0">
+          <span>/</span>
+          <input type="number" id="target_actual" placeholder="4">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forecast -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-trending-up"></i>Penambahan Forecast Update Today</div>
+    <div id="forecast_list"></div>
+    <button class="btn-add" onclick="addForecast()"><i class="ti ti-plus"></i> Tambah item</button>
+    <div><span class="total-badge" id="total_forecast"><i class="ti ti-database"></i>Total: 0 DB</span></div>
+  </div>
+
+  <!-- Qualified Leads -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-user-plus"></i>Penambahan Qualified Leads Hubspot Today</div>
+    <div id="leads_list"></div>
+    <button class="btn-add" onclick="addItem('leads_list','leads')"><i class="ti ti-plus"></i> Tambah item</button>
+    <div><span class="total-badge" id="total_leads"><i class="ti ti-users"></i>Total: 0</span></div>
+  </div>
+
+  <!-- Demo -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-presentation"></i>Total Demo Today</div>
+    <div id="demo_list"></div>
+    <button class="btn-add" onclick="addItem('demo_list','demo')"><i class="ti ti-plus"></i> Tambah item</button>
+    <div><span class="total-badge" id="total_demo"><i class="ti ti-device-tv"></i>Total: 0 Demo</span></div>
+  </div>
+
+  <!-- Payment -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-cash"></i>Total Payment Today</div>
+    <div id="payment_list"></div>
+    <button class="btn-add" onclick="addPayment()"><i class="ti ti-plus"></i> Tambah payment</button>
+    <div><span class="total-badge" id="total_payment"><i class="ti ti-coin"></i>Total: Rp 0 | 0 DB</span></div>
+  </div>
+
+  <!-- Issue -->
+  <div class="section">
+    <div class="section-title"><i class="ti ti-alert-circle"></i>Issue Problem & Solution BAE</div>
+    <div id="issue_list"></div>
+    <button class="btn-add" onclick="addIssue()"><i class="ti ti-plus"></i> Tambah issue</button>
+  </div>
+
+  <button class="btn-generate" onclick="generateReport()">
+    <i class="ti ti-file-text"></i> Generate Report
+  </button>
+
+  <div class="output-wrap" id="output_wrap">
+    <div class="output-box" id="output_box"></div>
+    <div class="output-actions">
+      <button class="btn-copy" id="btn_copy" onclick="copyReport()">
+        <i class="ti ti-copy"></i> Copy ke clipboard
+      </button>
+      <button class="btn-wa" onclick="shareWA()">
+        <i class="ti ti-brand-whatsapp"></i> Buka WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROD_OPTIONS = ['AS','MCBC','PNP'];
+
+function prodSelect(val) {
+  return `<select class="prod-select">${PROD_OPTIONS.map(o=>`<option value="${o}"${val===o?' selected':''}>${o}</option>`).join('')}</select>`;
+}
+
+function addForecast() {
+  const list = document.getElementById('forecast_list');
+  const div = document.createElement('div');
+  div.className = 'item-row';
+  div.innerHTML = `
+    <input type="text" placeholder="Nama perusahaan">
+    ${prodSelect('')}
+    <input type="text" class="ket-input" placeholder="Keterangan (opsional)">
+    <button class="btn-remove" onclick="this.parentElement.remove();updateTotals()" title="Hapus"><i class="ti ti-x"></i></button>
+  `;
+  list.appendChild(div);
+  div.querySelectorAll('input,select').forEach(el => el.addEventListener('input', updateTotals));
+  updateTotals();
+}
+
+function addItem(listId, type) {
+  const list = document.getElementById(listId);
+  const div = document.createElement('div');
+  div.className = 'item-row';
+  div.innerHTML = `
+    <input type="text" placeholder="Nama perusahaan">
+    ${prodSelect('')}
+    <button class="btn-remove" onclick="this.parentElement.remove();updateTotals()" title="Hapus"><i class="ti ti-x"></i></button>
+  `;
+  list.appendChild(div);
+  div.querySelectorAll('input,select').forEach(el => el.addEventListener('input', updateTotals));
+  updateTotals();
+}
+
+function addPayment() {
+  const list = document.getElementById('payment_list');
+  const div = document.createElement('div');
+  div.className = 'item-row';
+  div.innerHTML = `
+    <input type="text" placeholder="Nama perusahaan" style="flex:2">
+    <input type="number" placeholder="Nominal (Rp)" style="flex:1.5">
+    <button class="btn-remove" onclick="this.parentElement.remove();updateTotals()" title="Hapus"><i class="ti ti-x"></i></button>
+  `;
+  list.appendChild(div);
+  div.querySelectorAll('input').forEach(el => el.addEventListener('input', updateTotals));
+  updateTotals();
+}
+
+function addIssue() {
+  const list = document.getElementById('issue_list');
+  const div = document.createElement('div');
+  div.className = 'issue-block';
+  div.setAttribute('data-issue','1');
+  div.innerHTML = `
+    <div class="issue-header">
+      <input type="text" placeholder="Nama customer">
+      <button class="btn-remove" onclick="this.closest('[data-issue]').remove()" title="Hapus"><i class="ti ti-x"></i></button>
+    </div>
+    <span class="sub-label">Deskripsi Issue</span>
+    <textarea placeholder="Deskripsi issue..." rows="2"></textarea>
+    <span class="sub-label">Solution dari BAE</span>
+    <textarea placeholder="Solution dari BAE..." rows="2"></textarea>
+  `;
+  list.appendChild(div);
+}
+
+function updateTotals() {
+  const fRows = document.querySelectorAll('#forecast_list .item-row');
+  const vF = [...fRows].filter(r=>r.querySelector('input').value.trim()).length;
+  document.getElementById('total_forecast').innerHTML = `<i class="ti ti-database"></i>Total: ${vF} DB`;
+
+  const lRows = document.querySelectorAll('#leads_list .item-row');
+  const vL = [...lRows].filter(r=>r.querySelector('input').value.trim()).length;
+  document.getElementById('total_leads').innerHTML = `<i class="ti ti-users"></i>Total: ${vL}`;
+
+  const dRows = document.querySelectorAll('#demo_list .item-row');
+  const vD = [...dRows].filter(r=>r.querySelector('input').value.trim()).length;
+  document.getElementById('total_demo').innerHTML = `<i class="ti ti-device-tv"></i>Total: ${vD} Demo`;
+
+  const pRows = document.querySelectorAll('#payment_list .item-row');
+  let tNom = 0, tDB = 0;
+  pRows.forEach(r => {
+    const inp = r.querySelectorAll('input');
+    if (inp[0].value.trim()) { tDB++; tNom += parseFloat(inp[1].value)||0; }
+  });
+  document.getElementById('total_payment').innerHTML = `<i class="ti ti-coin"></i>Total: Rp ${tNom.toLocaleString('id-ID')} | ${tDB} DB`;
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  const [y,m,day] = d.split('-');
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return `${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+}
+
+function generateReport() {
+  const nama = document.getElementById('nama').value.trim() || 'Nama';
+  const tgl = formatDate(document.getElementById('tanggal').value);
+  const achW = document.getElementById('ach_weekly').value || '0';
+  const tgtW = document.getElementById('target_weekly').value || '0';
+  const weekNum = document.getElementById('week_num').value || '1';
+  const achA = document.getElementById('ach_actual').value || '0';
+  const tgtA = document.getElementById('target_actual').value || '0';
+
+  let lines = [];
+
+  // Header
+  lines.push(`*${nama} update ${tgl} :*`);
+  lines.push('');
+
+  // Achievement
+  lines.push(`*Achievement vs Target Weekly Week ${weekNum} :* ${achW}% / ${tgtW}%`);
+  lines.push(`*Achievement vs Target Actual :* ${achA}/${tgtA}`);
+  lines.push('');
+
+  // Forecast
+  lines.push(`*Penambahan Forecast Update Today :*`);
+  lines.push('');
+  const fRows = document.querySelectorAll('#forecast_list .item-row');
+  let fCount = 0;
+  fRows.forEach(r => {
+    const inputs = r.querySelectorAll('input');
+    const ket = inputs[1] ? inputs[1].value.trim() : '';
+    const name = inputs[0].value.trim();
+    if (name) { fCount++; lines.push(`* ${name} 1 DB${ket ? ' ( '+ket+' )' : ''}`); }
+  });
+  lines.push(`Total Penambahan Forecast : ${fCount}DB`);
+  lines.push('');
+
+  // Qualified Leads
+  lines.push(`*Penambahan Qualified Leads Hubspot Today:*`);
+  lines.push('');
+  const lRows = document.querySelectorAll('#leads_list .item-row');
+  let lCount = 0;
+  lRows.forEach(r => {
+    const name = r.querySelector('input').value.trim();
+    const sel = r.querySelector('select').value;
+    if (name) { lCount++; lines.push(`* ${name} - ${sel}`); }
+  });
+  lines.push(`Total Qualified Leads : ${lCount}`);
+  lines.push('');
+
+  // Demo
+  lines.push(`*Total Demo Today :*`);
+  lines.push('');
+  const dRows = document.querySelectorAll('#demo_list .item-row');
+  let dCount = 0;
+  dRows.forEach(r => {
+    const name = r.querySelector('input').value.trim();
+    const sel = r.querySelector('select').value;
+    if (name) { dCount++; lines.push(`* ${name} - ${sel}`); }
+  });
+  lines.push(`Total Demo Today: ${dCount} Demo`);
+  lines.push('');
+
+  // Payment
+  lines.push(`*Total Payment Today :*`);
+  const pRows = document.querySelectorAll('#payment_list .item-row');
+  let pNom = 0, pDB = 0;
+  pRows.forEach(r => {
+    const inp = r.querySelectorAll('input');
+    const name = inp[0].value.trim();
+    const nom = parseFloat(inp[1].value)||0;
+    if (name) { pDB++; pNom += nom; lines.push(`* ${name} - Rp ${nom.toLocaleString('id-ID')}`); }
+  });
+  lines.push(`Total Payment today: Rp ${pNom.toLocaleString('id-ID')} | ${pDB} DB`);
+  lines.push('');
+
+  // Issue & Solution
+  lines.push(`*Issue Problem Customer Today :*`);
+  const issues = document.querySelectorAll('#issue_list [data-issue]');
+  let issueData = [];
+  issues.forEach((el) => {
+    const name = el.querySelector('input[type=text]').value.trim();
+    const tas = el.querySelectorAll('textarea');
+    const iss = tas[0] ? tas[0].value.trim() : '';
+    const sol = tas[1] ? tas[1].value.trim() : '';
+    if (name) {
+      lines.push(`${issueData.length+1}. ${name}${iss ? ' - '+iss : ''}`);
+      issueData.push({name, sol});
+    }
+  });
+  lines.push(`*Solution from BAE :*`);
+  issueData.forEach((it, i) => {
+    lines.push(`${i+1}. ${it.name}${it.sol ? ' - '+it.sol : ''}`);
+  });
+
+  const result = lines.join('\n');
+  document.getElementById('output_box').textContent = result;
+  document.getElementById('output_wrap').style.display = 'block';
+  document.getElementById('output_wrap').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyReport() {
+  const text = document.getElementById('output_box').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('btn_copy');
+    btn.innerHTML = '<i class="ti ti-check"></i> Tersalin!';
+    btn.style.color = '#166534';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="ti ti-copy"></i> Copy ke clipboard';
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+
+function shareWA() {
+  const text = document.getElementById('output_box').textContent;
+  const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+document.getElementById('tanggal').valueAsDate = new Date();
+</script>
+</body>
+</html>
